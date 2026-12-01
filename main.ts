@@ -2,7 +2,7 @@ import fs from'node:fs';
 const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env;
 const E=['#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#CIRC!'];
 const X=v=>v&&typeof v=='object',f=x=>Number.isFinite(x)?x:{e:5},t=v=>X(v)?v:Math.trunc(v);
-const N=v=>{if(typeof v=='number')return v;if(v===null)return 0;if(X(v))return v;if(typeof v=='boolean')return v?1:0;const m=/^\s*(\d+)\s*(%?)\s*$/.exec(v);return m?m[2]?+m[1]/100:+m[1]:{e:1};};
+const N=v=>{if(typeof v=='number')return v;if(v===null)return 0;if(X(v))return v;if(typeof v=='boolean')return v?1:0;const m=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/.exec(v);return m?m[2]?+m[1]/100:+m[1]:{e:1};};
 const S=v=>typeof v=='string'?v:v===null?'':X(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):Number(v.toPrecision(15))+'';
 const B=v=>{if(typeof v=='boolean')return v;if(X(v))return v;if(v===null)return false;if(typeof v=='number')return v!==0;return v=='TRUE'?true:v=='FALSE'?false:{e:1};};
 const R=v=>typeof v=='number'?0:typeof v=='string'?1:2;
